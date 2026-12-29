@@ -170,11 +170,11 @@ html,body{height:100%;height:100dvh}
 <script>
 /* 預設值；實際設定存在瀏覽器，請用後台修改（首頁連點圖示 5 下，或網址加 #admin） */
 let CONFIG,COMBO,CATS,S,POSB;
-const DEF_CONFIG={sheetUrl:"",brand:"豆好日",logo:"🍮",combo:0,idle:60,pin:"",phone:0,video:1,liff:"",split:0,mpo:2,voice:1,vrep:2,vrate:.9,vtxt:"取餐號 {n} 請取餐",notify:"",hook:"",closeAt:"21:00",resv:0,slotMin:15,posUrl:"",webUrl:"",tables:"",forceP:"",periods:[{"id":"all","n":"營業時間","s":"11:00","e":"21:00"}],deals:[],stations:[{"id":"s1","n":"製作區"}]};
+const DEF_CONFIG={sheetUrl:"",brand:"豆好日",logo:"🍮",combo:0,idle:60,pin:"",phone:0,video:1,liff:"https://liff.line.me/2013473982-MTlRSZEX",split:0,mpo:2,voice:1,vrep:2,vrate:.9,vtxt:"取餐號 {n} 請取餐",notify:"",hook:"",closeAt:"21:00",resv:0,slotMin:15,posUrl:"",webUrl:"https://beefsteak5172.github.io/douhua/kiosk.html",tables:"A1,A2,A3,A4,A5,A6",forceP:"",addr:"待提供",tel:"待提供",periods:[{"id":"all","n":"營業時間","s":"11:00","e":"21:00"}],deals:[],stations:[{"id":"s1","n":"製作區"}]};
 const DEF_WL={title:"歡迎光臨",sub:"每天現做豆花・請選擇內用或外帶",hint:"觸碰螢幕開始點餐",bg:"#8B5E34",fg:"#FFF8E7",ts:44,ss:18,mb:1,layout:"row",
  hero:{show:1,shape:"circle",bg:"#D9A441",size:220,shadow:1,img:"none"},
  card:{bg:"#FFF8E7",fg:"#3b2a1a",radius:20,bw:0,bc:"#ecd9b8",shadow:1,ic:44,im:84,fs:26,py:26,gap:16},
- modes:[{n:"內用",m:"內用",e:"🍽️",f:"mode_dinein",img:"",act:"order",on:1},{n:"外帶",m:"外帶",e:"🥡",f:"mode_takeout",img:"",act:"order",on:1},{n:"LINE 點餐（即將開放）",m:"",e:"📱",f:"mode_line",img:"none",act:"line",on:0}]};
+ modes:[{n:"內用",m:"內用",e:"🍽️",f:"mode_dinein",img:"",act:"order",on:1},{n:"外帶",m:"外帶",e:"🥡",f:"mode_takeout",img:"",act:"order",on:1},{n:"LINE 點餐",m:"",e:"📱",f:"mode_line",img:"none",act:"line",on:1}]};
 function mergeWL(w){w=w||{};const d=JSON.parse(JSON.stringify(DEF_WL)),ms=Array.isArray(w.modes)&&w.modes.length?w.modes:d.modes;
  const o=Object.assign(d,w);o.hero=Object.assign({},DEF_WL.hero,w.hero);o.card=Object.assign({},DEF_WL.card,w.card);
  o.modes=ms.map(m=>Object.assign({img:"",m:"",on:1,act:"order"},m));return o}
@@ -242,7 +242,15 @@ function hotStirMigrate(){let ch=false;const C=S.config,w=C.wl||{};
  return ch}
 function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  S=o||{};S.config=Object.assign({},DEF_CONFIG,S.config);S.config.wl=mergeWL(S.config.wl);S.config.ui=mergeUI(S.config.ui);S.cats=S.cats||JSON.parse(JSON.stringify(DEF_CATS));S.addons=S.addons||JSON.parse(JSON.stringify(DEF_ADDONS));S.orders=S.orders||[];S.optg=(S.optg&&S.optg.length)?S.optg:JSON.parse(JSON.stringify(DEF_OPTG));S.ings=S.ings||[];["periods","deals","stations"].forEach(k=>S.config[k]=JSON.parse(JSON.stringify(S.config[k]||[])));
- if(hotStirMigrate()){S._at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+ let _mig=hotStirMigrate();const _C=S.config;
+ if(!_C.liff){_C.liff=DEF_CONFIG.liff;_mig=true}
+ if(!_C.webUrl){_C.webUrl=DEF_CONFIG.webUrl;_mig=true}
+ if(!_C.tables){_C.tables=DEF_CONFIG.tables;_mig=true}
+ if(!_C.addr){_C.addr="待提供";_mig=true} if(!_C.tel){_C.tel="待提供";_mig=true}
+ if(String(_C.pin)==="0000"){_C.pin="";_mig=true}
+ if(_C.sheetUrl){_C.sheetUrl="";_mig=true}
+ if(_C.wl&&Array.isArray(_C.wl.modes))_C.wl.modes.forEach(m=>{if(m.act==="line"&&!m.on){m.on=1;if(/即將開放/.test(m.n||""))m.n="LINE 點餐";_mig=true}});
+ if(_mig){S._at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
  applyImgs();CONFIG=S.config;POSB=CONFIG.posUrl||"";COMBO=+CONFIG.combo;CATS=S.cats}
 function save(){cleanRefs();applyImgs();S._at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}CONFIG=S.config;CATS=S.cats;COMBO=+CONFIG.combo;POSB=CONFIG.posUrl||"";document.title=CONFIG.brand;applyWelcome();applyUI();diskMark()}
 load();
@@ -408,7 +416,7 @@ function mkOrder(no){const t=total(),dl=deal(),rid=()=>"k"+Math.random().toStrin
   totalPrice:t,subtotal:t,taxAmount:0,totalWithTax:t,_pickupNum:+no,source:staff?"counter":(tableNo?"table":"kiosk"),table:tableNo||"",pickupAt:pickAt||"",
   note:[tableNo?"桌號 "+tableNo:"",pickAt?"預約取餐 "+hhmm(pickAt):"",dl.amt?"組合優惠 -"+dl.amt:""].filter(Boolean).join("　"),
   customerInfo:{name:mname||(tableNo?"桌"+tableNo:"現場顧客"),phone:phone||"",lineuid:"",lineTiId:""},customerPhone:phone||"",items}}
-function sendOrder(no,o0,dok){const q=qGet(),o=o0||mkOrder(no),e={o,pO:0,pP:0,sy:dok?1:0,sh:CONFIG.sheetUrl?0:1};
+function sendOrder(no,o0,dok){const q=qGet(),o=o0||mkOrder(no),e={o,pO:0,pP:0,sy:dok?1:0,sh:1};
  if(+CONFIG.split){const by={};o.items.forEach(i=>{if(i._st==="_d")return;(by[i._st]=by[i._st]||[]).push(i)});
   e.sp=Object.entries(by).map(([s,items])=>{const tt=items.reduce((a,i)=>a+i.totalPrice,0),n=stName(s);return{s:CONFIG.brand+(n?"・"+n:""),d:0,o:Object.assign({},o,{items,totalPrice:tt,subtotal:tt,totalWithTax:tt,note:[o.note,n?"【"+n+"】":""].filter(Boolean).join("　")})}})}
  q.push(e);qSet(q);flush()}
@@ -665,10 +673,10 @@ function opsHTML(){const C=S.config,H=t=>`<h3>${t}</h3>`,N=t=>`<div style="color
   +(S.ings||[]).map((g,i)=>`<div class="ar">${xi("ings."+i+".n",g.n,"s","nm")}<span>每日備</span>${xi("ings."+i+".qty",g.qty,"n","p")}<span style="font-size:13px">今日已用 ${used[g.id]||0}／剩 ${g.qty===""||g.qty==null?"不限":Math.max(0,g.qty-(used[g.id]||0))}</span>${xb("del:ings."+i,"✕","x")}</div>`).join("")+xb("add:ings","＋ 新增食材");
  h+=H("⏱ 等候與預約")+K("每單約幾分鐘",xi("config.mpo",C.mpo,"n","p"))+K("預約取餐",xc("config.resv",C.resv,"點餐機也開放預約（櫃檯補登一律可預約）"))+K("預約間隔(分)",xi("config.slotMin",C.slotMin,"n","p"))+N("等候提示需要 POS 主機連線（讀取待製作單數）。預約單會帶 pickupAt 與備註欄位送到 POS。");
  h+=H("📣 叫號與取餐通知")+K("語音叫號",xc("config.voice",C.voice,"開"))+K("重複次數",xi("config.vrep",C.vrep,"n","p"))+K("語速",xi("config.vrate",C.vrate,"n","p",'step="0.1" min="0.5" max="1.5"'))+K("唸法",xi("config.vtxt",C.vtxt,"s","nm"))
-  +K("LINE 通知網址",xi("config.notify",C.notify,"s","nm",'placeholder="https://你的伺服器/notify"'))+N("單子變「已完成」時，對有 LINE ID 或手機的訂單，POST 一筆 JSON（event、no、lineuid、phone、text）到這個網址，由你的 LINE 機器人伺服器推播。純網頁無法直接推 LINE。");
- h+=H("📊 每日報表傳老闆手機")+K("打烊時間",xi("config.closeAt",C.closeAt,"t","s"))+K("日報網址",xi("config.hook",C.hook,"s","nm",'placeholder="https://…（Make、Zapier、自建 webhook）"'))+xb("rep:sendnow","現在就傳今日日報")+N("機台在打烊時間之後會自動傳一次當日營收、早午班、熱銷前五與毛利到此網址（需當時機台開著）。也可在「報表」頁用 LINE／分享按鈕手動傳。");
+  +K("LINE 通知網址",xi("config.notify",C.notify,"s","nm",'placeholder="已改走雲端後台，不用填"'))+N("單子變「已完成」時，對有 LINE ID 或手機的訂單，POST 一筆 JSON（event、no、lineuid、phone、text）到這個網址，由你的 LINE 機器人伺服器推播。純網頁無法直接推 LINE。");
+ h+=H("📊 每日報表傳老闆手機")+K("打烊時間",xi("config.closeAt",C.closeAt,"t","s"))+K("日報網址",xi("config.hook",C.hook,"s","nm",'placeholder="未設定日報傳送，不用填"'))+xb("rep:sendnow","現在就傳今日日報")+N("機台在打烊時間之後會自動傳一次當日營收、早午班、熱銷前五與毛利到此網址（需當時機台開著）。也可在「報表」頁用 LINE／分享按鈕手動傳。");
  const tb=String(C.tables||"").split(/[,，\s]+/).filter(Boolean),base=String(C.webUrl||"").replace(/#.*$/,"").replace(/\?.*$/,"");
- h+=H("📱 手機桌邊掃碼點餐")+K("POS 主機網址",xi("config.posUrl",C.posUrl,"s","nm",'placeholder="雲端送單，不用填"'))+K("本頁網址",xi("config.webUrl",C.webUrl,"s","nm",'placeholder="http://192.168.1.10:8000/kiosk.html"'))+""
+ h+=H("📱 手機桌邊掃碼點餐")+K("POS 主機網址",xi("config.posUrl",C.posUrl,"s","nm",'placeholder="雲端送單，不用填"'))+K("本頁網址",xi("config.webUrl",C.webUrl,"s","nm",'placeholder="https://beefsteak5172.github.io/douhua/kiosk.html"'))+""
   +`<div class="ar">${xb("cfgdl","下載 kiosk_config.json")}${xb("print","列印桌貼")}</div>`+N("做法：①POS 主機網址改成區網 IP（手機連不到 127.0.0.1）；②把下載的 kiosk_config.json 放在 kiosk.html 同一個資料夾，改菜單後要重新下載；③本頁需能在區網以網址開啟（例如把資料夾用簡易網頁伺服器分享）。手機掃碼後直接點餐，單送到 POS，以「櫃檯結帳」付款。")
   +(base&&tb.length?`<div id="qrp" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">${tb.map(t=>`<div class="kv" style="flex-direction:column"><img width="140" height="140" alt="QR" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(base+"#table="+t)}"><b>桌 ${esc(t)}</b></div>`).join("")}</div>`:N("填入「本頁網址」後這裡會產生每桌 QR。"));
  h+=H("🧾 手寫單補登與範例")+`<div class="ar">${xb("staff","開始手寫單補登（電話／熟客快速點）","cta")}</div>`+N("補登：選用餐方式→輸入電話（可略過；熟客可一鍵再來一份）→點餐→結帳，可預約取餐時間。完成後回到後台。也可用網址 #staff 直接進入。")+`<div class="ar">${xb("sample","載入豆花店範例菜單（取代目前菜單）")}</div>`;
@@ -724,7 +732,7 @@ function renderAdmin(){
   h+=`<button class="ghost" data-adda="1">＋ 新增加購項</button>`;
  }else if(tab==="set"){
   const kv=(k,l,ty)=>`<div class="kv"><span>${l}</span><input class="in" data-cfg="${k}" type="${ty}" value="${esc(CONFIG[k]==null?"":CONFIG[k])}"></div>`;
-  h=kv("brand","店名","text")+kv("logo","圖示","text")+kv("combo","套餐加價","number")+kv("idle","閒置秒數","number")+kv("phone","手機登入 0關 1可略過 2必填","number")+kv("video","待機影片 0關 1開","number")+kv("liff","LINE 點餐網址","text")+kv("sheetUrl","Google試算表(GAS)網址，留空＝不送","text")+kv("pin","後台密碼","text")+`<button class="ghost" data-act="call">開啟叫號畫面（給客人看的螢幕）</button><button class="ghost" data-act="pos">從 POS 同步菜單（唯讀，會取代目前菜單與加購）</button><button class="ghost" data-act="export">匯出設定與訂單（JSON）</button><textarea class="in" id="jbox" placeholder="匯出內容顯示在這；貼上 JSON 後按匯入"></textarea><button class="ghost" data-act="import">匯入</button><button class="ghost" data-act="reset">還原預設菜單與設定</button>`;
+  h=kv("brand","店名","text")+kv("logo","圖示","text")+kv("combo","套餐加價","number")+kv("idle","閒置秒數","number")+kv("phone","手機登入 0關 1可略過 2必填","number")+kv("video","待機影片 0關 1開","number")+kv("liff","LINE 點餐網址","text")+`<div class="kv"><span>雲端後台</span><input class="in" type="text" value="已改走雲端後台（douhua-proxy），不用填" readonly></div>`+kv("addr","店家地址","text")+kv("tel","店家電話","text")+`<div class="kv"><span>後台密碼</span><input class="in" data-cfg="pin" type="password" value="${esc(CONFIG.pin||"")}" placeholder="第一次登入後台時自設"></div>`+`<button class="ghost" data-act="call">開啟叫號畫面（給客人看的螢幕）</button><button class="ghost" data-act="pos">從 POS 同步菜單（唯讀，會取代目前菜單與加購）</button><button class="ghost" data-act="export">匯出設定與訂單（JSON）</button><textarea class="in" id="jbox" placeholder="匯出內容顯示在這；貼上 JSON 後按匯入"></textarea><button class="ghost" data-act="import">匯入</button><button class="ghost" data-act="reset">還原預設菜單與設定</button>`;
  }else if(tab==="ui"){
   const u=S.config.ui,gh=`style="padding:6px 10px;font-size:13px"`;let last="";
   const hd=g=>g!==last?(last=g,`<h3>${g}</h3>`):"";
