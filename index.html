@@ -2493,6 +2493,9 @@ const gcnt=(it,s,g)=>selZ(it,s).filter(z=>z.limitGroup===g).length;
 const grpFull=(it,s,id)=>{const z=it.sizes.find(x=>x.id===id);if(!z||!z.limitGroup)return false;const c=gcap(it,z.limitGroup);if(gcnt(it,s,z.limitGroup)<c)return false;toast('「'+z.limitGroup+'」每套最多選 '+c+' 樣，請先取消一項');return true};
 const ruleMiss=s=>{const it=S.sel.it;for(const r of it.sizeGroupRules||[]){if(r.min>0&&it.sizes.some(z=>!z._off&&z.limitGroup===r.name)&&gcnt(it,s,r.name)<r.min)return'「'+r.name+'」每套至少選 '+r.min+' 樣'}return''};
 
+// DOUHUA_GUEST_MODE：不在 LINE 內（直接開網址/掃桌號 QR）也能訪客看菜單點餐，加好友只選配不擋單；單仍 HOLD 等驗證碼放行防亂單。
+let GUEST=false;
+function guestMode(){GUEST=true;let id='';try{id=localStorage.getItem('douhua_guest_id')||'';if(!/^guest-[A-Za-z0-9-]{8,64}$/.test(id)){id='guest-'+((crypto.randomUUID&&crypto.randomUUID())||(Date.now().toString(36)+Math.random().toString(36).slice(2,14)));localStorage.setItem('douhua_guest_id',id)}}catch(e){id='guest-'+Date.now().toString(36)+Math.random().toString(36).slice(2,14)}S.user={id:id,name:'訪客'}}
 async function init(){
   console.log('line_1 version',VER,'kiosk',KIOSK);
   // v49：進度頁不要等 liff.init（最久 12 秒）才出畫面，先用本機紀錄立刻畫出，避免 5 秒看門狗誤報「LINE 登入頁沒有正常回應」。
@@ -2517,13 +2520,13 @@ async function init(){
       let no='';try{const q=new URLSearchParams(location.search);no=q.get('orderNo')||'';if(!no){const st=q.get('liff.state');if(st)no=new URLSearchParams(st.replace(/^\/?\??/,'')).get('orderNo')||''}}catch(e){}
       location.replace('payment_upload.html'+(no?'?orderNo='+encodeURIComponent(no):''));return
     }
-    // 主點餐頁仍要求 LIFF；progress.html 外部開啟時只提供訂單追蹤，不再誤顯示「加入好友」。
-    if(!inLiff&&!DEMO){blockOutside();return}
+    // 主點餐頁不在 LINE 內改訪客模式繼續看菜單點餐，不再擋加入好友；progress 模式邏輯不動。
+    if(!inLiff&&!DEMO){guestMode()}
     if(inLiff){const p=await liff.getProfile();S.user={id:p.userId,name:p.displayName};S.form.name=p.displayName;await refreshFriend();}
   }catch(e){
     console.warn('LIFF',e);
     if(DOUHUA_STANDALONE_PROGRESS){await douhuaStartStandaloneProgress(liffReady);return}
-    if(!DEMO){blockOutside();return}      // 主點餐頁 LIFF 初始化失敗仍不放行
+    if(!DEMO){guestMode()}      // 主點餐頁 LIFF 初始化失敗也訪客模式，不擋單
   }
   const d=new Date();S.form.date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   loadSlot();
@@ -2836,7 +2839,7 @@ async function loadMenu(){
     S.menu=prepMenu(r.menu);S.cat=cats()[0]||'';render();
   }catch(e){$('app').innerHTML='<p style="padding:24px" class="err">菜單載入失敗：'+esc(e.message)+'<br>請稍後重新整理</p>'}
 }
-function welcome(){return `<div class="wel"><h1>${STORE}</h1><div class="sub">LINE 掃碼點餐</div><button class="btn" data-act="start">開始點餐 →</button><div style="position:absolute;left:12px;bottom:calc(10px + env(safe-area-inset-bottom));font-size:12px;color:#78716c">版本 ${VER}　模式：${TABLE?(DEMO?'內用體驗 ':'內用 ')+esc(TABLE):'外帶（沒讀到桌號）'}${KIOSK?'　Kiosk':''}</div></div>`}
+function welcome(){return `<div class="wel"><h1>${STORE}</h1><div class="sub">${GUEST?'訪客點餐（不用加好友也能點）':'LINE 掃碼點餐'}</div><button class="btn" data-act="start">開始點餐 →</button>${GUEST?'<div style="margin-top:12px"><a href="'+esc(OA_URL)+'" target="_blank" rel="noopener" style="color:#06c755;font-weight:700">加入好友（選配）</a></div>':''}<div style="position:absolute;left:12px;bottom:calc(10px + env(safe-area-inset-bottom));font-size:12px;color:#78716c">版本 ${VER}　模式：${TABLE?(DEMO?'內用體驗 ':'內用 ')+esc(TABLE):'外帶（沒讀到桌號）'}${KIOSK?'　Kiosk':''}</div></div>`}
 const matches=it=>{const q=S.q.trim().toLowerCase();if(!q)return(it.category||'其他')===S.cat;
   return(it.name+' '+(it.category||'')+' '+it.sizes.map(z=>z.name).join(' ')+' '+(it.info||'')).toLowerCase().includes(q)};
 function listHtml(){const items=S.menu.items.filter(matches);
@@ -3014,7 +3017,7 @@ function cartSheet(){
   <div class="sh-f"><button class="btn ok" data-act="submit" ${S.busy||!S.cart.length||(!S.table&&S.opts&&S.opts.open===false)?'disabled':''}>${S.busy?'送出中…':'送出訂單'}</button></div></div></div>`;
 }
 const pickNoOf=n=>{n=String(n||'');const p=n.split('-');return p.length>1?p[p.length-1]:''};   // 取餐號＝訂單編號最後一段（跟看板上的「取餐號」一致）
-function doneSheet(){const d=S.done;return `<div class="ov" data-act="close"><div class="sheet"><div class="sh-b" style="text-align:center"><div style="font-size:44px">✅</div><h3>${DEMO?'體驗版：訂單未送出':'訂單已送出'}</h3>${S.table?`<div style="font-weight:800">桌號 ${esc(S.table)}</div>`:''}${pickNoOf(d.orderNumber)?`<div style="font-size:18px;color:var(--mut);font-weight:700;margin-top:6px">取餐號</div><div style="font-size:72px;line-height:1.05;font-weight:900">${esc(pickNoOf(d.orderNumber))}</div><div class="mut" style="font-size:16px">訂單編號 ${esc(d.orderNumber||'')}</div>`:`<div style="font-size:24px;font-weight:800">${esc(d.orderNumber||'')}</div>`}${d.verifyCode?`<div style="margin:12px 0;padding:14px;background:#fffbeb;border:2px dashed var(--pri);border-radius:14px"><div class="mut">${S.table?'驗證碼（請告訴店員）':'驗證碼（請傳給本店 LINE）'}</div><div style="font-size:44px;font-weight:900;letter-spacing:8px;color:var(--pri)">${esc(d.verifyCode)}</div><div id="vqr" data-v="${esc(d.verifyCode)}" style="margin:8px auto 0;width:170px;height:170px;background:#fff;padding:6px;border-radius:8px"></div><div class="mut" style="font-size:14px;margin-top:2px">給店員掃描，免報數字</div><div class="mut" style="font-size:15px">${S.table?'店員輸入驗證碼後才會開始製作':'收到您傳來的驗證碼後才會開始製作'}，${d.holdMin||15} 分鐘內有效</div>${S.table?'':''}</div>`:''}${d.discount>0?`<div style="margin:8px 0;font-weight:800;color:var(--ok)">🎁 已套用${esc(d.discountLabel||'優惠')} -${money(d.discount)}</div>`:''}${slotHtml(d)}${bankHtml(d)}${(!S.table&&!DEMO)?`<a href="https://liff.line.me/${LIFF_ID}?go=payment_upload&orderNo=${encodeURIComponent(d.orderNumber||'')}" class="btn" style="display:block;text-align:center;text-decoration:none;background:#2563eb;margin-top:10px">回報匯款／上傳紀錄</a>`:''}${(!DEMO)?`<button class="btn" style="display:block;width:100%;margin-top:10px;background:#078f44" data-act="contact">有問題？私訊店家</button>`:''}${DEMO?'<div style="margin:10px 0;padding:10px;background:#fef3c7;border-radius:10px;font-weight:700">🧪 這張單沒有真的送出，驗證碼是假的，不用告訴店員</div>':''}<p class="mut">${S.table?'請把驗證碼告訴店員，驗證後餐點才會送進廚房。':'匯款完成後請按上方按鈕上傳；若訂單、匯款或取餐有問題，請按「有問題？私訊店家」。'}<br>餐點進度頁會自動更新，餐點好了會提醒您。</p></div></div></div>`}
+function doneSheet(){const d=S.done;return `<div class="ov" data-act="close"><div class="sheet"><div class="sh-b" style="text-align:center"><div style="font-size:44px">✅</div><h3>${DEMO?'體驗版：訂單未送出':'訂單已送出'}</h3>${S.table?`<div style="font-weight:800">桌號 ${esc(S.table)}</div>`:''}${pickNoOf(d.orderNumber)?`<div style="font-size:18px;color:var(--mut);font-weight:700;margin-top:6px">取餐號</div><div style="font-size:72px;line-height:1.05;font-weight:900">${esc(pickNoOf(d.orderNumber))}</div><div class="mut" style="font-size:16px">訂單編號 ${esc(d.orderNumber||'')}</div>`:`<div style="font-size:24px;font-weight:800">${esc(d.orderNumber||'')}</div>`}${d.verifyCode?`<div style="margin:12px 0;padding:14px;background:#fffbeb;border:2px dashed var(--pri);border-radius:14px"><div class="mut">${S.table?'驗證碼（請告訴店員）':'驗證碼（告訴店員或傳官方帳號皆可）'}</div><div style="font-size:44px;font-weight:900;letter-spacing:8px;color:var(--pri)">${esc(d.verifyCode)}</div><div id="vqr" data-v="${esc(d.verifyCode)}" style="margin:8px auto 0;width:170px;height:170px;background:#fff;padding:6px;border-radius:8px"></div><div class="mut" style="font-size:14px;margin-top:2px">給店員掃描，免報數字</div><div class="mut" style="font-size:15px">${S.table?'店員輸入驗證碼後才會開始製作':'店員確認驗證碼後才會開始製作'}，${d.holdMin||15} 分鐘內有效</div>${S.table?'':''}</div>`:''}${d.discount>0?`<div style="margin:8px 0;font-weight:800;color:var(--ok)">🎁 已套用${esc(d.discountLabel||'優惠')} -${money(d.discount)}</div>`:''}${slotHtml(d)}${bankHtml(d)}${(!S.table&&!DEMO)?`<a href="https://liff.line.me/${LIFF_ID}?go=payment_upload&orderNo=${encodeURIComponent(d.orderNumber||'')}" class="btn" style="display:block;text-align:center;text-decoration:none;background:#2563eb;margin-top:10px">回報匯款／上傳紀錄</a>`:''}${(!DEMO)?`<a href="${esc(OA_URL)}" target="_blank" rel="noopener" class="btn" style="display:block;text-align:center;text-decoration:none;background:#06c755;margin-top:10px">加入好友（選配）</a><button class="btn" style="display:block;width:100%;margin-top:10px;background:#078f44" data-act="contact">有問題？私訊店家</button>`:''}${DEMO?'<div style="margin:10px 0;padding:10px;background:#fef3c7;border-radius:10px;font-weight:700">🧪 這張單沒有真的送出，驗證碼是假的，不用告訴店員</div>':''}<p class="mut">${S.table?'請把驗證碼告訴店員，驗證後餐點才會送進廚房。':'請把驗證碼告訴店員，或傳到官方帳號聊天室，確認後才會開始製作。匯款完成後請按上方按鈕上傳；有問題請按「有問題？私訊店家」。'}<br>餐點進度頁會自動更新，餐點好了會提醒您。</p></div></div></div>`}
 function meSheet(){const m=S.me||{},d=m.data;let b;
   if(m.loading)b='<p class="mut" style="text-align:center">查詢中…</p>';
   else if(m.err)b=`<p class="err">${esc(m.err)}</p>`;
@@ -3094,7 +3097,7 @@ async function submit(){
     if(rr.changed){S.busy=false;S.err=(rr.removed.length?'「'+[...new Set(rr.removed)].join('、')+'」剛售完或下架，已從購物車移除。':'菜單剛更新。')+'請確認購物車後，再按一次送出。';sheet();return}
     // text/plain 避免 CORS 預檢；GAS 端以 e.postData.contents 解析
     const payload={
-      action:'submit_line_order',idToken:(typeof liff!=='undefined'&&liff.getIDToken&&liff.getIDToken())||'',menuVersion:S.menu.menuVersion,lineUserId:S.user.id,lineName:S.user.name,
+      action:'submit_line_order',idToken:(typeof liff!=='undefined'&&liff.getIDToken&&liff.getIDToken())||'',menuVersion:S.menu.menuVersion,lineUserId:S.user.id,lineName:GUEST?(f.name||'訪客'):S.user.name,
       table:S.table,customerName:f.name,customerPhone:f.phone,pickupDate:S.table?'':S.opts.slot.date,pickupTime:S.table?'':S.opts.slot.time,note:f.note,
       orderType:S.table?undefined:f.orderType,agreeVer:S.table?undefined:((S.opts.agree||{})[f.orderType]||''),courierCompany:(!S.table&&f.orderType==='delivery')?f.courier:undefined,courierOther:(!S.table&&f.orderType==='delivery'&&f.courier==='其他')?f.courierOther:undefined,
       lines:S.cart.map(l=>({itemId:l.itemId,sizeId:l.size,sizeIds:l.sizeIds||undefined,optionIds:l.optionIds,addonIds:l.addonIds,share:l.share||undefined,quantity:l.qty}))};
