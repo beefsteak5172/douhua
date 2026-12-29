@@ -3448,4 +3448,18 @@ window.__douhuaProgressEnablePush=function(){var t='推播通知尚未設定，�
 window.__douhuaProgressPushSync=function(){};
 </script>
 <script src="./kiosk-guard.js"></script>
+<!-- douhua-images-inline -->
+<script src="./images-data.js"></script>
+<script>
+(function(){var M=window.DOUHUA_IMAGES||{};
+function swap(el){try{
+ if(el.tagName==='IMG'){var s=el.getAttribute('src')||'';var m=s.match(/images\/([^/?#]+)/);if(m&&M[decodeURIComponent(m[1])])el.src=M[decodeURIComponent(m[1])];}
+ var bg=el.style&&el.style.backgroundImage;if(bg){var m2=bg.match(/images\/([^"')/?#]+)/);if(m2&&M[decodeURIComponent(m2[1])])el.style.backgroundImage='url("'+M[decodeURIComponent(m2[1])]+'")';}
+}catch(e){}}
+function scan(root){if(!root)return;if(root.nodeType===1)swap(root);var els=root.querySelectorAll?root.querySelectorAll('img,[style*="images/"]'):[];for(var i=0;i<els.length;i++)swap(els[i]);
+ var sl=document.querySelectorAll('.bg .sl');for(var j=0;j<sl.length;j++){if(M['hero.jpg'])sl[j].style.backgroundImage='url("'+M['hero.jpg']+'")';}}
+function start(){scan(document);new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(scan);if(mu.type==='attributes')swap(mu.target);});}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
 </body></html>

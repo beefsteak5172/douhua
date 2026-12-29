@@ -872,7 +872,21 @@ if(fv.error)noFilm();
 
 <script src="fs-wake.js"></script><!-- ============================================================
   豆好日 store.html：YouTube Shorts 風短影音（一按就看）
-  用法：把這一整段貼到 store.html 的 </body> 前面即可。
+  用法：把這一整段貼到 store.html 的 <!-- douhua-images-inline -->
+<script src="./images-data.js"></script>
+<script>
+(function(){var M=window.DOUHUA_IMAGES||{};
+function swap(el){try{
+ if(el.tagName==='IMG'){var s=el.getAttribute('src')||'';var m=s.match(/images\/([^/?#]+)/);if(m&&M[decodeURIComponent(m[1])])el.src=M[decodeURIComponent(m[1])];}
+ var bg=el.style&&el.style.backgroundImage;if(bg){var m2=bg.match(/images\/([^"')/?#]+)/);if(m2&&M[decodeURIComponent(m2[1])])el.style.backgroundImage='url("'+M[decodeURIComponent(m2[1])]+'")';}
+}catch(e){}}
+function scan(root){if(!root)return;if(root.nodeType===1)swap(root);var els=root.querySelectorAll?root.querySelectorAll('img,[style*="images/"]'):[];for(var i=0;i<els.length;i++)swap(els[i]);
+ var sl=document.querySelectorAll('.bg .sl');for(var j=0;j<sl.length;j++){if(M['hero.jpg'])sl[j].style.backgroundImage='url("'+M['hero.jpg']+'")';}}
+function start(){scan(document);new MutationObserver(function(ms){ms.forEach(function(mu){mu.addedNodes.forEach(scan);if(mu.type==='attributes')swap(mu.target);});}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style']});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+</body> 前面即可。
   新增影片：改下面 DOUHUA_SHORTS 清單，一支一行。
   src 可放：同站 mp4（例如 "shorts/steak1.mp4"）
             或 YouTube Shorts 網址（https://www.youtube.com/shorts/影片ID）
