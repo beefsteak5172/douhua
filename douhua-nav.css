@@ -1,0 +1,34 @@
+/* DOUHUA 共用無框側欄 */
+:root{--douhua-nav-w:246px;--douhua-nav-bg:#0c0b0a;--douhua-nav-ink:#f1eadc;--douhua-nav-muted:#9b9488;--douhua-nav-gold:#e6cf9c;--douhua-nav-accent:#c8a45c}
+html.douhua-shell{scroll-padding-left:var(--douhua-nav-w)}
+body.douhua-shell-body{padding-left:var(--douhua-nav-w)!important}
+#douhua-nav{position:fixed;z-index:30000;left:0;top:0;bottom:0;width:var(--douhua-nav-w);padding:28px 18px 22px;background:var(--douhua-nav-bg);color:var(--douhua-nav-ink);font:14px/1.45 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;display:flex;flex-direction:column;overflow:auto;box-sizing:border-box;border:0;box-shadow:none;scrollbar-width:none;}
+#douhua-nav::-webkit-scrollbar{width:0;height:0;display:none}
+#douhua-nav .pn-brand{color:var(--douhua-nav-gold);font:900 22px/1.2 "Noto Serif TC",serif;letter-spacing:.14em;margin:0 10px 2px}
+#douhua-nav .pn-caption{color:var(--douhua-nav-muted);font-size:10px;letter-spacing:.16em;margin:0 10px 24px}
+#douhua-nav .pn-group{color:var(--douhua-nav-muted);font-size:11px;letter-spacing:.13em;margin:16px 10px 5px}
+#douhua-nav a,#douhua-nav button{display:block;width:100%;box-sizing:border-box;text-align:left;text-decoration:none;border:0;background:transparent;color:var(--douhua-nav-ink);padding:9px 10px;border-radius:0;font:700 14px/1.35 inherit;cursor:pointer}
+#douhua-nav a:hover,#douhua-nav a.pn-active,#douhua-nav button:hover{color:var(--douhua-nav-gold);background:#1d1a17}
+#douhua-nav .pn-bottom{margin-top:auto;padding-top:16px}
+#douhua-nav .pn-fs{color:var(--douhua-nav-gold);border-top:1px solid #2b2722;border-radius:0;padding-top:15px}
+#douhua-nav-toggle{display:none;position:fixed;z-index:30002;left:12px;top:12px;width:44px;height:44px;border:0;border-radius:9px;background:#161412;color:var(--douhua-nav-gold);font-size:23px;cursor:pointer;box-shadow:0 4px 18px #0008}
+#douhua-nav-overlay{display:none;position:fixed;z-index:29999;inset:0;background:#0008}
+@media(max-width:800px){
+ body.douhua-shell-body{padding-left:0!important}
+ #douhua-nav{transform:translateX(-101%);transition:transform .22s ease;box-shadow:10px 0 35px #0009}
+ html.douhua-nav-open #douhua-nav{transform:translateX(0)}
+ #douhua-nav-toggle{display:block}
+ html.douhua-nav-open #douhua-nav-overlay{display:block}
+}
+@media(min-width:801px){#douhua-nav-toggle{display:none!important}}
+
+/* 桌面／Chrome Kiosk：左側選單閒置後自動收合，滑到左邊窄條即展開 */
+@media(min-width:801px){
+ html.douhua-nav-collapsed body.douhua-shell-body{padding-left:28px!important}
+ html.douhua-nav-collapsed #douhua-nav{width:28px;padding-left:3px;padding-right:3px;overflow:hidden;transition:width .2s ease,padding .2s ease}
+ html.douhua-nav-collapsed #douhua-nav:hover{width:var(--douhua-nav-w);padding-left:18px;padding-right:18px;overflow:auto}
+ html.douhua-nav-collapsed #douhua-nav>*{opacity:0;visibility:hidden;transition:opacity .12s ease}
+ html.douhua-nav-collapsed #douhua-nav:hover>*{opacity:1;visibility:visible}
+ html.douhua-nav-collapsed #douhua-nav:before{content:'P';position:absolute;top:28px;left:0;width:28px;text-align:center;color:var(--douhua-nav-gold);font-weight:900;font-size:16px;opacity:1;visibility:visible}
+ html.douhua-nav-collapsed #douhua-nav:hover:before{opacity:0;visibility:hidden}
+}

@@ -1,0 +1,802 @@
+{
+ "menuVersion": "douhua-20261229-1",
+ "sourceUpdatedAt": "2026-12-29",
+ "generatedAt": "2026-12-29",
+ "note": "豆好日菜單（附件定值）；上傳雲端前須圖片經用戶同意、後端建好後以 upload 流程上傳並回抓驗證",
+ "shopName": "豆好日",
+ "items": [
+  {
+   "id": "M001",
+   "storeItemId": "item-yuanwei",
+   "category": "豆花",
+   "name": "原味豆花",
+   "rawName": "原味豆花",
+   "basePrice": 40,
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "tempChoice",
+     "title": "冰／熱",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "T1",
+       "name": "冰",
+       "rawName": "冰",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "T2",
+       "name": "熱",
+       "rawName": "熱",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "甜度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常",
+       "rawName": "正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "少糖",
+       "rawName": "少糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "半糖",
+       "rawName": "半糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "微糖",
+       "rawName": "微糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S5",
+       "name": "無糖",
+       "rawName": "無糖",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "active": true,
+   "image": "images/item-yuanwei.jpg",
+   "allergens": [],
+   "soldOut": false
+  },
+  {
+   "id": "M002",
+   "storeItemId": "item-huasheng",
+   "category": "豆花",
+   "name": "花生豆花",
+   "rawName": "花生豆花",
+   "basePrice": 50,
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "tempChoice",
+     "title": "冰／熱",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "T1",
+       "name": "冰",
+       "rawName": "冰",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "T2",
+       "name": "熱",
+       "rawName": "熱",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "甜度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常",
+       "rawName": "正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "少糖",
+       "rawName": "少糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "半糖",
+       "rawName": "半糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "微糖",
+       "rawName": "微糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S5",
+       "name": "無糖",
+       "rawName": "無糖",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "active": true,
+   "image": "images/item-huasheng.jpg",
+   "allergens": [
+    "花生"
+   ],
+   "soldOut": false
+  },
+  {
+   "id": "M003",
+   "storeItemId": "item-hongdou",
+   "category": "豆花",
+   "name": "紅豆豆花",
+   "rawName": "紅豆豆花",
+   "basePrice": 50,
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "tempChoice",
+     "title": "冰／熱",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "T1",
+       "name": "冰",
+       "rawName": "冰",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "T2",
+       "name": "熱",
+       "rawName": "熱",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "甜度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常",
+       "rawName": "正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "少糖",
+       "rawName": "少糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "半糖",
+       "rawName": "半糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "微糖",
+       "rawName": "微糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S5",
+       "name": "無糖",
+       "rawName": "無糖",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "active": true,
+   "image": "images/item-hongdou.jpg",
+   "allergens": [],
+   "soldOut": false
+  },
+  {
+   "id": "M004",
+   "storeItemId": "item-lvdou",
+   "category": "豆花",
+   "name": "綠豆豆花",
+   "rawName": "綠豆豆花",
+   "basePrice": 50,
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "tempChoice",
+     "title": "冰／熱",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "T1",
+       "name": "冰",
+       "rawName": "冰",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "T2",
+       "name": "熱",
+       "rawName": "熱",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "甜度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常",
+       "rawName": "正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "少糖",
+       "rawName": "少糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "半糖",
+       "rawName": "半糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "微糖",
+       "rawName": "微糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S5",
+       "name": "無糖",
+       "rawName": "無糖",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "active": true,
+   "image": "images/item-lvdou.jpg",
+   "allergens": [],
+   "soldOut": false
+  },
+  {
+   "id": "M005",
+   "storeItemId": "item-zhenzhu",
+   "category": "豆花",
+   "name": "珍珠豆花",
+   "rawName": "珍珠豆花",
+   "basePrice": 50,
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "tempChoice",
+     "title": "冰／熱",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "T1",
+       "name": "冰",
+       "rawName": "冰",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "T2",
+       "name": "熱",
+       "rawName": "熱",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "甜度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常",
+       "rawName": "正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "少糖",
+       "rawName": "少糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "半糖",
+       "rawName": "半糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "微糖",
+       "rawName": "微糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S5",
+       "name": "無糖",
+       "rawName": "無糖",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "active": true,
+   "image": "images/item-zhenzhu.jpg",
+   "allergens": [],
+   "soldOut": false
+  },
+  {
+   "id": "M006",
+   "storeItemId": "item-yuyuan",
+   "category": "豆花",
+   "name": "芋圓豆花",
+   "rawName": "芋圓豆花",
+   "basePrice": 60,
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "tempChoice",
+     "title": "冰／熱",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "T1",
+       "name": "冰",
+       "rawName": "冰",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "T2",
+       "name": "熱",
+       "rawName": "熱",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "甜度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常",
+       "rawName": "正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "少糖",
+       "rawName": "少糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "半糖",
+       "rawName": "半糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "微糖",
+       "rawName": "微糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S5",
+       "name": "無糖",
+       "rawName": "無糖",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "active": true,
+   "image": "images/item-yuyuan.jpg",
+   "allergens": [],
+   "soldOut": false
+  },
+  {
+   "id": "M007",
+   "storeItemId": "item-zonghe",
+   "category": "豆花",
+   "name": "綜合豆花",
+   "rawName": "綜合豆花",
+   "basePrice": 65,
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "tempChoice",
+     "title": "冰／熱",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "T1",
+       "name": "冰",
+       "rawName": "冰",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "T2",
+       "name": "熱",
+       "rawName": "熱",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "甜度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常",
+       "rawName": "正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "少糖",
+       "rawName": "少糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "半糖",
+       "rawName": "半糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "微糖",
+       "rawName": "微糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S5",
+       "name": "無糖",
+       "rawName": "無糖",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "active": true,
+   "image": "images/item-zonghe.jpg",
+   "allergens": [
+    "花生"
+   ],
+   "soldOut": false
+  },
+  {
+   "id": "M008",
+   "storeItemId": "item-cuobing",
+   "category": "冰品",
+   "name": "綜合剉冰",
+   "rawName": "綜合剉冰",
+   "basePrice": 65,
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "tempChoice",
+     "title": "冰／熱",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "T1",
+       "name": "冰",
+       "rawName": "冰",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "甜度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常",
+       "rawName": "正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "少糖",
+       "rawName": "少糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "半糖",
+       "rawName": "半糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "微糖",
+       "rawName": "微糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S5",
+       "name": "無糖",
+       "rawName": "無糖",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "active": true,
+   "image": "images/item-cuobing.jpg",
+   "allergens": [
+    "花生"
+   ],
+   "soldOut": false
+  },
+  {
+   "id": "M009",
+   "storeItemId": "item-hongdoutang",
+   "category": "熱甜湯",
+   "name": "紅豆湯",
+   "rawName": "紅豆湯",
+   "basePrice": 50,
+   "sizes": [],
+   "groups": [
+    {
+     "groupKey": "tempChoice",
+     "title": "冰／熱",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "T1",
+       "name": "熱",
+       "rawName": "熱",
+       "price": 0,
+       "active": true
+      }
+     ]
+    },
+    {
+     "groupKey": "sweetChoice",
+     "title": "甜度",
+     "required": true,
+     "limit": 1,
+     "options": [
+      {
+       "id": "S1",
+       "name": "正常",
+       "rawName": "正常",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S2",
+       "name": "少糖",
+       "rawName": "少糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S3",
+       "name": "半糖",
+       "rawName": "半糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S4",
+       "name": "微糖",
+       "rawName": "微糖",
+       "price": 0,
+       "active": true
+      },
+      {
+       "id": "S5",
+       "name": "無糖",
+       "rawName": "無糖",
+       "price": 0,
+       "active": true
+      }
+     ]
+    }
+   ],
+   "active": true,
+   "image": "images/item-hongdoutang.jpg",
+   "allergens": [],
+   "soldOut": false
+  }
+ ],
+ "addons": [
+  {
+   "id": "A001",
+   "storeAddonId": "addon-zhenzhu",
+   "name": "珍珠",
+   "price": 10,
+   "category": "配料加購",
+   "active": true,
+   "image": "images/addon-zhenzhu.jpg",
+   "allergens": [],
+   "soldOut": false
+  },
+  {
+   "id": "A002",
+   "storeAddonId": "addon-fenyuan",
+   "name": "粉圓",
+   "price": 10,
+   "category": "配料加購",
+   "active": true,
+   "image": "images/addon-fenyuan.jpg",
+   "allergens": [],
+   "soldOut": false
+  },
+  {
+   "id": "A003",
+   "storeAddonId": "addon-huasheng",
+   "name": "花生",
+   "price": 10,
+   "category": "配料加購",
+   "active": true,
+   "image": "images/addon-huasheng.jpg",
+   "allergens": [
+    "花生"
+   ],
+   "soldOut": false
+  },
+  {
+   "id": "A004",
+   "storeAddonId": "addon-hongdou",
+   "name": "紅豆",
+   "price": 10,
+   "category": "配料加購",
+   "active": true,
+   "image": "images/addon-hongdou.jpg",
+   "allergens": [],
+   "soldOut": false
+  },
+  {
+   "id": "A005",
+   "storeAddonId": "addon-lvdou",
+   "name": "綠豆",
+   "price": 10,
+   "category": "配料加購",
+   "active": true,
+   "image": "images/addon-lvdou.jpg",
+   "allergens": [],
+   "soldOut": false
+  },
+  {
+   "id": "A006",
+   "storeAddonId": "addon-xiancao",
+   "name": "仙草",
+   "price": 10,
+   "category": "配料加購",
+   "active": true,
+   "image": "images/addon-xiancao.jpg",
+   "allergens": [],
+   "soldOut": false
+  },
+  {
+   "id": "A007",
+   "storeAddonId": "addon-yuyuan",
+   "name": "芋圓",
+   "price": 15,
+   "category": "配料加購",
+   "active": true,
+   "image": "images/addon-yuyuan.jpg",
+   "allergens": [],
+   "soldOut": false
+  }
+ ]
+}

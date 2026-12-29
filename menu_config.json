@@ -1,0 +1,441 @@
+{
+ "menu": [
+  {
+   "title": "豆花",
+   "description": "",
+   "items": [
+    {
+     "id": "item-yuanwei",
+     "name": "原味豆花",
+     "itemShortName": "原味豆花",
+     "printShortName": "原味豆花",
+     "price": 40,
+     "description": "原味豆花，冰／熱，甜度可選，配料自己挑。",
+     "hoverDescription": "",
+     "image": "images/item-yuanwei.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "tempChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "tempChoice",
+      "sweetChoice"
+     ]
+    },
+    {
+     "id": "item-huasheng",
+     "name": "花生豆花",
+     "itemShortName": "花生豆花",
+     "printShortName": "花生豆花",
+     "price": 50,
+     "description": "花生豆花，冰／熱，甜度可選，配料自己挑。（含花生，過敏者請注意）",
+     "hoverDescription": "",
+     "image": "images/item-huasheng.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "tempChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "tempChoice",
+      "sweetChoice"
+     ],
+     "allergens": [
+      "花生"
+     ]
+    },
+    {
+     "id": "item-hongdou",
+     "name": "紅豆豆花",
+     "itemShortName": "紅豆豆花",
+     "printShortName": "紅豆豆花",
+     "price": 50,
+     "description": "紅豆豆花，冰／熱，甜度可選，配料自己挑。",
+     "hoverDescription": "",
+     "image": "images/item-hongdou.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "tempChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "tempChoice",
+      "sweetChoice"
+     ]
+    },
+    {
+     "id": "item-lvdou",
+     "name": "綠豆豆花",
+     "itemShortName": "綠豆豆花",
+     "printShortName": "綠豆豆花",
+     "price": 50,
+     "description": "綠豆豆花，冰／熱，甜度可選，配料自己挑。",
+     "hoverDescription": "",
+     "image": "images/item-lvdou.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "tempChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "tempChoice",
+      "sweetChoice"
+     ]
+    },
+    {
+     "id": "item-zhenzhu",
+     "name": "珍珠豆花",
+     "itemShortName": "珍珠豆花",
+     "printShortName": "珍珠豆花",
+     "price": 50,
+     "description": "珍珠豆花，冰／熱，甜度可選，配料自己挑。",
+     "hoverDescription": "",
+     "image": "images/item-zhenzhu.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "tempChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "tempChoice",
+      "sweetChoice"
+     ]
+    },
+    {
+     "id": "item-yuyuan",
+     "name": "芋圓豆花",
+     "itemShortName": "芋圓豆花",
+     "printShortName": "芋圓豆花",
+     "price": 60,
+     "description": "芋圓豆花，冰／熱，甜度可選，配料自己挑。",
+     "hoverDescription": "",
+     "image": "images/item-yuyuan.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "tempChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "tempChoice",
+      "sweetChoice"
+     ]
+    },
+    {
+     "id": "item-zonghe",
+     "name": "綜合豆花",
+     "itemShortName": "綜合豆花",
+     "printShortName": "綜合豆花",
+     "price": 65,
+     "description": "綜合豆花，冰／熱，甜度可選，配料自己挑。（含花生，過敏者請注意）",
+     "hoverDescription": "",
+     "image": "images/item-zonghe.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "tempChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "tempChoice",
+      "sweetChoice"
+     ],
+     "allergens": [
+      "花生"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "冰品",
+   "description": "",
+   "items": [
+    {
+     "id": "item-cuobing",
+     "name": "綜合剉冰",
+     "itemShortName": "綜合剉冰",
+     "printShortName": "綜合剉冰",
+     "price": 65,
+     "description": "綜合剉冰，冰，甜度可選，配料自己挑。（含花生，過敏者請注意）",
+     "hoverDescription": "",
+     "image": "images/item-cuobing.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "tempChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "tempChoice",
+      "sweetChoice"
+     ],
+     "allergens": [
+      "花生"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "熱甜湯",
+   "description": "",
+   "items": [
+    {
+     "id": "item-hongdoutang",
+     "name": "紅豆湯",
+     "itemShortName": "紅豆湯",
+     "printShortName": "紅豆湯",
+     "price": 50,
+     "description": "紅豆湯，熱，甜度可選，配料自己挑。",
+     "hoverDescription": "",
+     "image": "images/item-hongdoutang.jpg",
+     "gallery": [],
+     "ingredients": [],
+     "nutrition": {
+      "protein": 0,
+      "calories": 0,
+      "carbs": 0,
+      "fat": 0
+     },
+     "isAvailable": true,
+     "isHidden": false,
+     "isHoverInfoEnabled": false,
+     "customizations": {
+      "tempChoice": {
+       "choices": 1
+      },
+      "sweetChoice": {
+       "choices": 1
+      }
+     },
+     "customizationOrder": [
+      "tempChoice",
+      "sweetChoice"
+     ]
+    }
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "category": "配料加購",
+   "name": "珍珠",
+   "price": 10,
+   "isAvailable": true,
+   "isHidden": false,
+   "id": "addon-zhenzhu",
+   "image": "images/addon-zhenzhu.jpg"
+  },
+  {
+   "category": "配料加購",
+   "name": "粉圓",
+   "price": 10,
+   "isAvailable": true,
+   "isHidden": false,
+   "id": "addon-fenyuan",
+   "image": "images/addon-fenyuan.jpg"
+  },
+  {
+   "category": "配料加購",
+   "name": "花生",
+   "price": 10,
+   "isAvailable": true,
+   "isHidden": false,
+   "id": "addon-huasheng",
+   "image": "images/addon-huasheng.jpg",
+   "allergens": [
+    "花生"
+   ]
+  },
+  {
+   "category": "配料加購",
+   "name": "紅豆",
+   "price": 10,
+   "isAvailable": true,
+   "isHidden": false,
+   "id": "addon-hongdou",
+   "image": "images/addon-hongdou.jpg"
+  },
+  {
+   "category": "配料加購",
+   "name": "綠豆",
+   "price": 10,
+   "isAvailable": true,
+   "isHidden": false,
+   "id": "addon-lvdou",
+   "image": "images/addon-lvdou.jpg"
+  },
+  {
+   "category": "配料加購",
+   "name": "仙草",
+   "price": 10,
+   "isAvailable": true,
+   "isHidden": false,
+   "id": "addon-xiancao",
+   "image": "images/addon-xiancao.jpg"
+  },
+  {
+   "category": "配料加購",
+   "name": "芋圓",
+   "price": 15,
+   "isAvailable": true,
+   "isHidden": false,
+   "id": "addon-yuyuan",
+   "image": "images/addon-yuyuan.jpg"
+  }
+ ],
+ "meta": {
+  "tempChoice": {
+   "title": "冰／熱",
+   "limit": 1
+  },
+  "sweetChoice": {
+   "title": "甜度",
+   "limit": 1
+  }
+ },
+ "options": {
+  "tempChoice": [
+   {
+    "name": "冰",
+    "price": 0
+   },
+   {
+    "name": "熱",
+    "price": 0
+   }
+  ],
+  "sweetChoice": [
+   {
+    "name": "正常",
+    "price": 0
+   },
+   {
+    "name": "少糖",
+    "price": 0
+   },
+   {
+    "name": "半糖",
+    "price": 0
+   },
+   {
+    "name": "微糖",
+    "price": 0
+   },
+   {
+    "name": "無糖",
+    "price": 0
+   }
+  ]
+ },
+ "updatedAt": "2026-12-29"
+}

@@ -1,0 +1,46 @@
+{
+ "shopName": "豆好日",
+ "slogan": "每天現做豆花，配料自己挑，冰的熱的都有。",
+ "intro": "每天現做豆花，配料自己挑，冰的熱的都有。",
+ "hours": "每天 11:00–21:00",
+ "closedDays": "無公休",
+ "address": "TODO_待用戶提供",
+ "phone": "TODO_待用戶提供",
+ "mapUrl": "TODO_待用戶提供",
+ "area": "TODO_STORE_AREA",
+ "city": "TODO_CITY",
+ "englishName": "TODO_待用戶提供",
+ "orderTypes": [
+  "內用",
+  "外帶",
+  "自取"
+ ],
+ "delivery": false,
+ "payment": [
+  "現金",
+  "轉帳"
+ ],
+ "transferAccount": "TODO_待用戶提供",
+ "paperWidth": "80mm（待對照印表機）",
+ "colors": {
+  "bg": "#FFF8E7",
+  "primary": "#8B5E34",
+  "accent": "#D9A441"
+ },
+ "tables": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "A6"
+ ],
+ "lastOrderTime": "20:30（暫定：打烊前30分鐘，待用戶確認可改；過時自動停止接單由後端營業時間設定執行，未測試）",
+ "invoice": "關閉（新店統編/字軌未提供，不沿用舊店）",
+ "taxId": "TODO_待用戶提供",
+ "ports": {
+  "print": 8865,
+  "boards": 8999,
+  "note": "與舊店同機時埠分開；附件原8765/8080已依分開原則調整，可改"
+ }
+}
